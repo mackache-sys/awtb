@@ -223,7 +223,7 @@ footer a:hover{color:#fff}
           <input type="radio" name="trip" id="t2" value="Round trip" checked><label for="t2">Round trip</label>
         </div>
         <div class="row">
-          <label class="field"><span>From</span><input name="from" placeholder="Pokhara (PKR)" autocomplete="off"></label>
+          <label class="field"><span>From</span><input name="from" placeholder="Kathmandu (KTM)" autocomplete="off"></label>
           <label class="field"><span>To</span><input name="to" placeholder="Tokyo (NRT)" autocomplete="off"></label>
         </div>
         <div class="row">
@@ -377,12 +377,11 @@ footer a:hover{color:#fff}
   document.querySelectorAll('.route').forEach(function(a){a.addEventListener('click',function(){f.from.value='Kathmandu (KTM)';f.to.value=a.dataset.to;});});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var L=['Hello All Wide Travel Bureau! I\'d like to book a flight.','','Trip: '+f.trip.value];
-    if(f.from.value)L.push('From: '+f.from.value);
-    if(f.to.value)L.push('To: '+f.to.value);
-    if(f.depart.value)L.push('Depart: '+f.depart.value);
-    if(f.trip.value!=='One way'&&f.ret.value)L.push('Return: '+f.ret.value);
-    L.push('Passengers: '+f.pax.value);
+    function d(v){if(!v)return '—';var p=v.split('-');return +p[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0];}
+    function t(v){return v.trim()||'—';}
+    var L=['Hello All Wide Travel Bureau! ✈️',"I'd like to book a flight.",'','Trip: '+f.trip.value,'From: '+t(f.from.value),'To: '+t(f.to.value),'Depart: '+d(f.depart.value)];
+    if(f.trip.value!=='One way')L.push('Return: '+d(f.ret.value));
+    L.push('Passengers: '+f.pax.value,'','Please send me the best fares. Thank you!');
     window.open('https://wa.me/'+f.desk.value+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
   });
   document.getElementById('yr').textContent=new Date().getFullYear();
